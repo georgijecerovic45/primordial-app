@@ -4138,3 +4138,41 @@ kbd {
     font: 800 12px/1 var(--game);
   }
 }
+/* Let long notebook and glossary entries flow onto as many sheets as they need. */
+@media print {
+  html:has(#ov:not(.hidden) :is([data-tab='book'], [data-tab='words'])[aria-selected='true']) {
+    &,
+    body,
+    #ov,
+    #pop {
+      display: block;
+      position: static;
+      height: auto;
+      max-height: none;
+      max-width: none;
+      overflow: visible;
+      padding: 0;
+      color: #111;
+      background: white;
+      box-shadow: none;
+    }
+    body > :not(#ov),
+    .tabs,
+    button,
+    .coin {
+      display: none;
+    }
+    .entry {
+      display: block;
+      break-inside: avoid;
+    }
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+    #pop * {
+      color: inherit;
+      animation: none;
+    }
+  }
+}
