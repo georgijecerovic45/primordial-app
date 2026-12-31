@@ -4117,6 +4117,11 @@ kbd {
   display: none;
 }
 @media (hover: hover) and (pointer: fine) {
+  #spots .keyhint {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -100%);
+  }
   #hands [data-h]:has(.keyhint) {
     position: relative;
     padding-top: 17px;
