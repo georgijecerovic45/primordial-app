@@ -1543,8 +1543,8 @@
     $('spots').innerHTML = [...want.slice(0, 5), ...rest]
       .sort((a, b) => a.id - b.id)
       .map(
-        (x) =>
-          `<button data-id="${x.id}" aria-label="Cell ${x.id}, ${kind === 'lucky' ? (hand.want.has(x.id) ? 'glowing' : 'ordinary') : hand.want.has(x.id) ? `without the ${name}` : `has the ${name}`}"></button>`,
+        (x, i) =>
+          `<button aria-keyshortcuts="${i + 1}" data-id="${x.id}" aria-label="Cell ${x.id}, ${kind === 'lucky' ? (hand.want.has(x.id) ? 'glowing' : 'ordinary') : hand.want.has(x.id) ? `without the ${name}` : `has the ${name}`}">${keyHint(i + 1)}</button>`,
       )
       .join('');
     $('spots').classList.remove('hidden');
@@ -3675,13 +3675,16 @@
     }
     if (!$('zoom').classList.contains('hidden')) $('zoom').click();
     if (hand && !open && k !== 'm' && k !== 'tab') {
-      const keys = [...document.querySelectorAll('#hands [data-h]')];
       if (k === 'escape') skipHand();
       else if (!hand.won && !e.repeat) {
-        const b = /^[1-9]$/.test(k)
-          ? keys[k - 1]
-          : keys.find((q) => q.dataset.h.toLowerCase() === k);
-        if (b) tryHand(b);
+        const digit = /^[1-9]$/.test(k);
+        if (hand.want) {
+          if (digit) $('spots').querySelector(`[aria-keyshortcuts="${k}"]:not([hidden])`)?.click();
+        } else {
+          const keys = [...document.querySelectorAll('#hands [data-h]')];
+          const b = digit ? keys[k - 1] : keys.find((q) => q.dataset.h.toLowerCase() === k);
+          if (b) tryHand(b);
+        }
       }
       return;
     }
