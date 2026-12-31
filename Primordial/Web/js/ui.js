@@ -3288,6 +3288,7 @@
         .catch((e) => e.name === 'AbortError' || fail());
     };
   }
+  // ---------- the awards page ----------
   function trophyList() {
     const n = Object.keys(TROPHIES).filter((k) => D.ach[k]).length;
     return `<p class="sub">${n} of ${Object.keys(TROPHIES).length} earned</p>${Object.entries(
@@ -3313,6 +3314,7 @@
     );
     on('gc', () => copy('https://' + REPO));
   }
+  // ---------- settings and the pause menu ----------
   // The offline part of the settings: what is saved, how much the rest is, and a button for it
   const KEPT = {
     done: 'Everything is saved. The whole game works without a connection.',
