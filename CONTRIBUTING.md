@@ -51,15 +51,15 @@ All paths are inside `Primordial/Web/`.
 | Section heading in `ui.js`                                   | What the player sees                                             | Start with                                |
 | ------------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------- |
 | `saving (on this device only)`                               | Progress, settings, and notebook entries saved in this browser.  | `save()`, `blank()`                       |
-| `career ranks and the notebook`                              | Rank progress and the notes earned while playing.                | `checkRank()`, `climb()`                  |
-| `impact factor, academic rank and what comes next`           | Impact, awards, and the next rank or goal.                       | `impact()`, `checkAward()`                |
+| `career ranks and the notebook`                              | Rank progress and the notes earned while playing.                | `checkRank()`                             |
+| `impact factor, academic rank and what comes next`           | Impact, awards, and the next rank or goal.                       | `climb()`, `checkAward()`                 |
 | `cards`                                                      | Popup cards that show messages, results, and choices.            | `show()`, `closeCard()`                   |
 | `pictures`                                                   | Chapter and character pictures with their transitions.           | `banner()`, `morph()`                     |
-| `the story between the simulations`                          | Story scenes between chapters.                                   | `playScene()`, `stepScene()`              |
-| `gossip during the simulation`                               | Cell conversations during a chapter.                             | `gossip()`, `bubble()`                    |
+| `the story between the simulations`                          | Story scenes and gossip between chapters.                        | `playScene()`, `gossip()`                 |
+| `gossip during the simulation`                               | Cell conversations during a chapter.                             | `overhear()`, `bubble()`                  |
 | `a new gene, up close`                                       | The close-up shown when a gene appears.                          | `geneZoom()`                              |
 | `panels`                                                     | The sound button, chapter timeline, counters, and turn display.  | `renderTL()`, `renderHUD()`               |
-| `Dr. Phage-Bot, the research agent`                          | Advice and explanations from Dr. Phage-Bot.                      | `guideMe()`, `drawBot()`                  |
+| `Dr. Phage-Bot, the research agent`                          | Advice and explanations from Dr. Phage-Bot.                      | `botSay()`, `drawBot()`                   |
 | `field observation: a figure up close, with labels`          | A close-up of a figure and its labels.                           | `openScope()`, `look()`                   |
 | `a turn`                                                     | The player's action and the next simulation turn.                | `play()`, `move()`                        |
 | `hands-on puzzles`                                           | The small puzzles played during a chapter.                       | `openHand()`, `tryHand()`                 |
@@ -69,10 +69,12 @@ All paths are inside `Primordial/Web/`.
 | `population report: one line for everyone, one for carriers` | A chart of the population over time.                             | `report()`, `drawChart()`                 |
 | `cell inspector`                                             | Details about a selected cell.                                   | `inspect()`, `hideInspect()`              |
 | `field guide`                                                | Help about play, chapters, discoveries, and notes.               | `guide()`, `notebookText()`               |
-| `researcher credentials: badges, notebook, awards`           | Academic rank, badges, discoveries, and awards.                  | `profile()`, `trophyList()`               |
+| `researcher credentials: badges, notebook, awards`           | Academic rank, badges, discoveries, and awards.                  | `profile()`                               |
 | `Primordial Science, the journal`                            | Papers earned in the game and their review cards.                | `publishWin()`, `wirePapers()`            |
+| `the awards page`                                            | The list of awards, with the progress of the locked ones.        | `trophyList()`                            |
 | `how to join in`                                             | Ways to help with the project.                                   | `joinIn()`                                |
-| `title and menus`                                            | The title screen, settings, and pause menu.                      | `title()`, `pauseMenu()`                  |
+| `settings and the pause menu`                                | Settings, offline saving, and the menu during a chapter.         | `settings()`, `pauseMenu()`               |
+| `title and menus`                                            | The title screen, the difficulty choice, and the chapter list.   | `title()`, `eraSelect()`                  |
 | `input & lifecycle`                                          | Keyboard controls and browser events that keep the game in sync. | `keydown` and `visibilitychange` handlers |
 
 The short names help connect the sections: `S` is the current simulation, `D` is the player's saved data, `mode` is the current title, story, practice, or daily run, `CH` is the chapter list, and `ci` is the current chapter's index in `CH`. `show(html)` puts a card on screen; `on(id, fn)` connects a button click to its action.
