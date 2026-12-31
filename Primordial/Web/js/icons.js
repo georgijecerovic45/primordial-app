@@ -202,7 +202,7 @@ const ICONS = {
   ],
 };
 function iconSVG(k, s = 18, c = 'currentColor') {
-  return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" style="vertical-align:-0.18em">${ICONS[k].map((p) => (p.f ? `<path d="${p.d}" fill="${c}" fill-rule="${p.rule || 'nonzero'}"/>` : `<path d="${p.d}" fill="none" stroke="${c}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"/>`)).join('')}</svg>`;
+  return `<svg class="glyph" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" style="vertical-align:-0.18em">${ICONS[k].map((p) => (p.f ? `<path d="${p.d}" fill="${c}" fill-rule="${p.rule || 'nonzero'}"/>` : `<path d="${p.d}" fill="none" stroke="${c}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"/>`)).join('')}</svg>`;
 }
 const P2D = {};
 function p2(d) {
