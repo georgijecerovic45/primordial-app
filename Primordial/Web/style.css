@@ -3043,8 +3043,12 @@ kbd {
   .card .x {
     border: 2px solid ButtonText;
   }
-  .card .x path {
-    stroke: ButtonText;
+  /* Match the surrounding text without filling the holes in line icons. */
+  .glyph path[stroke] {
+    stroke: currentColor;
+  }
+  .glyph path[fill]:not([fill='none']) {
+    fill: currentColor;
   }
 }
 .opening small {
