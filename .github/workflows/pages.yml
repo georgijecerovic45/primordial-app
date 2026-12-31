@@ -5,9 +5,9 @@ name: Publish web game
 on:
   push:
     branches: [main]
-    paths: ["Primordial/Web/**", "docs/**", "tests/**", "README.md", "CONTRIBUTING.md", "CREDITS.md", "package.json", ".github/workflows/pages.yml"]
+    paths: ["Primordial/Web/**", "docs/**", "tests/**", "README.md", "CONTRIBUTING.md", "CREDITS.md", "package.json", ".gitattributes", ".github/workflows/pages.yml"]
   pull_request:
-    paths: ["Primordial/Web/**", "docs/**", "tests/**", "README.md", "CONTRIBUTING.md", "CREDITS.md", "package.json", ".github/workflows/pages.yml"]
+    paths: ["Primordial/Web/**", "docs/**", "tests/**", "README.md", "CONTRIBUTING.md", "CREDITS.md", "package.json", ".gitattributes", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,18 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+
+  windows:
+    name: Tests on Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,6 +39,7 @@ jobs:
   format:
     name: Formatting (fix with "npm run format")
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -40,6 +53,7 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
