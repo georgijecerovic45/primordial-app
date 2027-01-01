@@ -1,3 +1,8 @@
 {"name":"Primordial: Evolution Story","short_name":"Primordial","description":"Guide one family of cells through 4 billion years.","start_url":"./","scope":"./","display":"standalone","background_color":"#04141f","theme_color":"#04141f","categories":["games","education"],
 "shortcuts":[{"name":"Daily challenge","url":"./?daily"}],
+"screenshots":[
+{"src":"screenshots/phone-title.webp","sizes":"780x1688","type":"image/webp","form_factor":"narrow","label":"The title screen on a phone, with Play, Daily and Chapters."},
+{"src":"screenshots/phone-story.webp","sizes":"780x1688","type":"image/webp","form_factor":"narrow","label":"The opening story: Pip the cell and a DNA strip with two genes."},
+{"src":"screenshots/phone-play.webp","sizes":"780x1688","type":"image/webp","form_factor":"narrow","label":"Chapter 1 on a phone: the cells, the goal bar and a DNA puzzle."},
+{"src":"screenshots/wide-play.webp","sizes":"1600x1000","type":"image/webp","form_factor":"wide","label":"Chapter 1 on a computer: cells in the sea and a DNA puzzle to solve."}],
 "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

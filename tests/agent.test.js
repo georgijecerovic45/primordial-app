@@ -320,6 +320,36 @@ test('app icons exist and match the sizes in the manifest', () => {
   }
 });
 
+test('install screenshots exist and match the sizes in the manifest', () => {
+  const { screenshots } = JSON.parse(read('manifest.webmanifest')),
+    byForm = (f) => screenshots.filter((s) => s.form_factor === f);
+  assert.ok(
+    byForm('narrow').length >= 2 && byForm('narrow').length <= 3,
+    'need two or three phone pictures',
+  );
+  assert.equal(byForm('wide').length, 1, 'need one wide picture for computers');
+  let total = 0;
+  for (const { src, sizes, type, form_factor, label } of screenshots) {
+    assert.ok(['narrow', 'wide'].includes(form_factor), src + ' has no form_factor');
+    assert.ok(label && label.length > 10, src + ' needs a short label');
+    const file = path.join(web, src);
+    assert.ok(fs.existsSync(file), src + ' is missing');
+    const webp = fs.readFileSync(file),
+      // a simple lossy WebP keeps width and height in the first bytes of the 'VP8 ' chunk
+      [width, height] = [webp.readUInt16LE(26) & 0x3fff, webp.readUInt16LE(28) & 0x3fff];
+    assert.equal(type, 'image/webp');
+    assert.equal(webp.toString('latin1', 0, 4), 'RIFF', src + ' is not a WebP file');
+    assert.equal(webp.toString('latin1', 12, 16), 'VP8 ', src + ' is not a simple lossy WebP');
+    assert.equal(
+      `${width}x${height}`,
+      sizes,
+      `${src} is ${width}x${height}, but the manifest says ${sizes}`,
+    );
+    total += webp.length;
+  }
+  assert.ok(total < 1_000_000, `screenshots are ${total} bytes together, over 1 MB`);
+});
+
 test('every game file is saved for offline play', () => {
   const cached = vm.runInNewContext(read('sw.js') + ';FILES', { self: { addEventListener() {} } }),
     notNeeded = [
@@ -328,6 +358,8 @@ test('every game file is saved for offline play', () => {
       'LICENSE-three.txt',
       'fonts/OFL-Baloo2.txt',
       'fonts/OFL-Nunito.txt',
+      // install screenshots are only for the browser's install window, so they stay offline
+      ...JSON.parse(read('manifest.webmanifest')).screenshots.map((s) => s.src),
     ],
     files = fs
       .readdirSync(web, { recursive: true, withFileTypes: true })
